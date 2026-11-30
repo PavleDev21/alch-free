@@ -364,13 +364,16 @@
   /* =====================================================
      CONFIG
      ===================================================== */
+  // Video files. Relative path = file deployed next to index.html.
+  // If you upload them to Vercel Blob instead, paste the full Blob URLs here.
+  // Phones, slow connections and Data Saver get the 720p file; everyone else
+  // gets 1080p. If one file fails to load, the other is tried automatically.
+  const VIDEO_SRC_1080 = "AlchoholFree.mp4";
+  const VIDEO_SRC_720 = "AlchoholFree-720p.mp4";
+
   // Paste your Typeform form ID here (the part after /to/ in the form URL,
   // e.g. https://form.typeform.com/to/AbC123xY  ->  "AbC123xY").
   // While empty, the built-in Typeform-style form below is shown instead.
-  // Video file. Relative path = file deployed next to index.html.
-  // If you upload it to Vercel Blob instead, paste the full Blob URL here.
-  const VIDEO_SRC = "AlchoholFree.mp4";
-
   const TYPEFORM_ID ="Rz1M1e2C";
 
   // Deadline = end of the current day in this timezone.
@@ -434,7 +437,21 @@
   const unmuteBtn = document.getElementById("unmute");
   const video = document.getElementById("vsl");
   video.muted = true;          // required for autoplay on iOS / Chrome
-  video.src = VIDEO_SRC;
+
+  const conn = navigator.connection || {};
+  const preferLight =
+    conn.saveData ||
+    /(^|-)(2g|3g)$/.test(conn.effectiveType || "") ||
+    Math.min(screen.width, screen.height) < 768; // phones
+  const sources = preferLight ? [VIDEO_SRC_720, VIDEO_SRC_1080] : [VIDEO_SRC_1080, VIDEO_SRC_720];
+  let srcIndex = 0;
+  video.addEventListener("error", () => {
+    if (srcIndex >= sources.length - 1) return;
+    srcIndex++;
+    video.src = sources[srcIndex];
+    video.play().catch(() => {});
+  });
+  video.src = sources[srcIndex];
   video.play().catch(() => {}); // if autoplay is blocked, the overlay tap starts it
 
   unmuteBtn.addEventListener("click", () => {
