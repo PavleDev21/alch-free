@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Take the first step towards alcohol-free living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://player.vimeo.com/api/player.js"></script>
+<style>
+  /* ============ CONFIG lives in the <script> at the bottom ============ */
+  :root {
+    --bg: #0c0e16;
+    --bg-2: #12151f;
+    --card: #151925;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.45);
+    --text: #f6f3ee;
+    --muted: rgba(246, 243, 238, 0.68);
+    --cream: #f7f2ea;
+    --ink: #10131c;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1a1e2c 0%, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 20px 72px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(28px, 4.4vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .sub {
+    margin-top: 14px;
+    font-size: clamp(17px, 2vw, 25px);
+    font-weight: 500;
+    color: var(--text);
+    opacity: 0.92;
+  }
+
+  .timer {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 34px;
+    padding: 18px 64px 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 10px 40px rgba(0,0,0,0.35);
+  }
+  .timer-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .timer-value {
+    margin-top: 4px;
+    font-size: clamp(40px, 5.4vw, 60px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .timer.closed .timer-value { font-size: clamp(22px, 3vw, 30px); padding: 8px 0; }
+
+  /* ---------- VIDEO ---------- */
+  .video-wrap {
+    position: relative;
+    margin: 28px auto 0;
+    max-width: 840px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: #000;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+  .video-wrap iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  /* Unmute overlay */
+  .unmute {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    cursor: pointer;
+    background: rgba(8, 10, 16, 0.18);
+    border: 0;
+    color: inherit;
+    font: inherit;
+    transition: opacity .35s ease;
+    z-index: 2;
+  }
+  .unmute.hidden { opacity: 0; pointer-events: none; }
+  .unmute-card {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    width: min(62%, 420px);
+    padding: 34px 28px 30px;
+    border-radius: 24px;
+    background: rgba(16, 19, 28, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  .unmute-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .unmute-icon svg { width: 30px; height: 30px; }
+  .unmute-text {
+    font-size: clamp(17px, 2.3vw, 26px);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .unmute-text span { display: block; font-weight: 500; opacity: .85; font-size: .82em; margin-top: 4px; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
+
+  /* ---------- BOOK NOW ---------- */
+  .cta {
+    display: inline-block;
+    margin-top: 36px;
+    padding: 22px 92px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(247, 242, 234, 0.12);
+    transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+  }
+  .cta:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(247, 242, 234, 0.2); }
+  .cta:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .closed-note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    display: none;
+  }
+  .closed-note.show { display: block; }
+
+  /* ---------- APPLICATION (Typeform) ---------- */
+  .apply {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+    scroll-margin-top: 20px;
+  }
+  .apply h2 {
+    text-align: center;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .apply .apply-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 17px;
+  }
+  .tf-shell {
+    position: relative;
+    margin: 30px auto 0;
+    max-width: 1000px;
+    min-height: 780px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  /* real Typeform embed fills the shell */
+  .tf-shell > [data-tf-live],
+  .tf-shell iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .apply.locked .tf-shell { filter: grayscale(1) brightness(.6); pointer-events: none; }
+
+  /* ---------- built-in Typeform-style form (used until TYPEFORM_ID is set) ---------- */
+  .tf-progress { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.08); }
+  .tf-progress i { display: block; height: 100%; width: 0; background: var(--cream); transition: width .4s ease; }
+  .tf-step {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px clamp(24px, 10vw, 112px);
+    opacity: 0; transform: translateY(24px);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .tf-step.active { opacity: 1; transform: none; pointer-events: auto; }
+  .tf-step.past { transform: translateY(-24px); }
+  .tf-q {
+    display: flex; gap: 10px; align-items: baseline;
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .tf-num {
+    flex: none;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 15px; font-weight: 700; color: var(--cream);
+  }
+  .tf-num svg { width: 12px; height: 12px; }
+  .tf-help { margin: 8px 0 0 30px; color: var(--muted); font-size: 16px; }
+  .tf-body { margin: 26px 0 0 30px; }
+  .tf-choices { display: flex; flex-direction: column; gap: 9px; max-width: 360px; }
+  .tf-choice {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    font: inherit; font-size: 18px; text-align: left;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .tf-choice:hover { background: rgba(255,255,255,0.08); }
+  .tf-choice kbd {
+    flex: none;
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.35);
+    font: 700 12px/1 "Figtree", sans-serif;
+  }
+  .tf-choice.selected { border-color: var(--cream); background: rgba(247,242,234,0.12); }
+  .tf-choice.selected kbd { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .tf-input {
+    width: 100%; max-width: 560px;
+    background: transparent;
+    border: 0; border-bottom: 1.5px solid rgba(247,242,234,0.35);
+    color: var(--text);
+    font: inherit; font-size: clamp(20px, 2.4vw, 28px);
+    padding: 6px 0 10px;
+    outline: none;
+  }
+  .tf-input::placeholder { color: rgba(247,242,234,0.3); }
+  .tf-input:focus { border-bottom-color: var(--cream); }
+  .tf-scale { display: flex; gap: 6px; flex-wrap: wrap; max-width: 640px; }
+  .tf-scale .tf-choice { width: 52px; justify-content: center; padding: 14px 0; font-weight: 600; }
+  .tf-actions { margin-top: 28px; display: flex; align-items: center; gap: 14px; }
+  .tf-ok {
+    padding: 10px 18px;
+    border: 0; border-radius: 6px;
+    background: var(--cream); color: var(--ink);
+    font: inherit; font-size: 18px; font-weight: 700;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .tf-ok:hover { opacity: .9; }
+  .tf-hint { font-size: 13px; color: var(--muted); }
+  .tf-hint b { font-weight: 700; color: var(--text); }
+  .tf-error { margin-top: 14px; color: #ffb4a8; font-size: 15px; min-height: 1em; }
+  .tf-nav {
+    position: absolute; right: 18px; bottom: 18px;
+    display: flex; border-radius: 6px; overflow: hidden;
+  }
+  .tf-nav button {
+    width: 36px; height: 32px; border: 0;
+    background: var(--cream); color: var(--ink);
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .tf-nav button + button { border-left: 1px solid rgba(0,0,0,0.15); }
+  .tf-nav button:disabled { opacity: .45; cursor: default; }
+  .tf-nav svg { width: 14px; height: 14px; }
+  .tf-done { text-align: center; align-items: center; }
+  .tf-done h3 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+  .tf-done p { margin-top: 12px; color: var(--muted); font-size: 18px; max-width: 480px; }
+
+  @media (max-width: 640px) {
+    .hero { padding-top: 36px; }
+    .timer { padding: 14px 40px 12px; }
+    .cta { padding: 19px 56px; font-size: 18px; }
+    .unmute-card { width: 78%; padding: 20px 16px; gap: 10px; }
+    .unmute-icon { width: 48px; height: 48px; }
+    .unmute-icon svg { width: 22px; height: 22px; }
+    .tf-shell { min-height: 720px; }
+    .tf-body, .tf-help { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Take the first step towards alcohol-free living</h1>
+  <p class="sub">Apply for a free 10-minute call with Mike.</p>
+
+  <div class="timer" id="timer" aria-live="polite">
+    <div class="timer-label" id="timerLabel">Time left to apply</div>
+    <div class="timer-value" id="timerValue">--:--</div>
+  </div>
+
+  <div class="video-wrap">
+    <iframe
+      id="vsl"
+      src="https://player.vimeo.com/video/1251297366?h=34faea10e5&autoplay=1&muted=1&playsinline=1&title=0&byline=0&portrait=0&dnt=1"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      title="Message from Mike"></iframe>
+
+    <button class="unmute" id="unmute" type="button" aria-label="Your video is playing. Click to unmute.">
+      <div class="unmute-card">
+        <div class="unmute-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12z"/><path d="M14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+        </div>
+        <div class="unmute-text">Your video is playing<span>Click to unmute</span></div>
+      </div>
+    </button>
+  </div>
+
+  <div>
+    <button class="cta" id="bookNow" type="button">Book now</button>
+    <p class="closed-note" id="closedNote">Applications for today are closed.</p>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <h2>Apply for your free call</h2>
+  <p class="apply-sub">Takes about 2 minutes.</p>
+  <div class="tf-shell" id="tfShell"></div>
+</section>
+
+<script>
+  /* =====================================================
+     CONFIG
+     ===================================================== */
+  // Paste your Typeform form ID here (the part after /to/ in the form URL,
+  // e.g. https://form.typeform.com/to/AbC123xY  ->  "AbC123xY").
+  // While empty, the built-in Typeform-style form below is shown instead.
+  const TYPEFORM_ID = "Rz1M1e2C";
+
+  // Deadline = end of the current day in this timezone.
+  const DEADLINE_TZ = "Europe/London";
+
+  /* =====================================================
+     COUNTDOWN — to midnight UK time, then lock Book Now
+     ===================================================== */
+  const timerEl = document.getElementById("timer");
+  const timerLabel = document.getElementById("timerLabel");
+  const timerValue = document.getElementById("timerValue");
+  const bookBtn = document.getElementById("bookNow");
+  const closedNote = document.getElementById("closedNote");
+  const applySection = document.getElementById("apply");
+
+  const tzParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: DEADLINE_TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  });
+  const dayKeyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: DEADLINE_TZ });
+  const startDay = dayKeyFmt.format(new Date()); // the UK day the visitor landed on
+
+  function secondsLeftToday() {
+    const p = Object.fromEntries(tzParts.formatToParts(new Date()).map(x => [x.type, x.value]));
+    const elapsed = (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second);
+    return 86400 - elapsed;
+  }
+  const pad = n => String(n).padStart(2, "0");
+
+  let locked = false;
+  function lock() {
+    if (locked) return;
+    locked = true;
+    timerEl.classList.add("closed");
+    timerLabel.textContent = "Applications";
+    timerValue.textContent = "Closed";
+    bookBtn.disabled = true;
+    bookBtn.setAttribute("aria-disabled", "true");
+    closedNote.classList.add("show");
+    applySection.classList.add("locked");
+  }
+
+  function tick() {
+    // Day rolled over while the page was open -> deadline passed.
+    if (dayKeyFmt.format(new Date()) !== startDay) return lock();
+    const s = secondsLeftToday();
+    if (s <= 0) return lock();
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    timerValue.textContent = h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  }
+  tick();
+  const timerInterval = setInterval(() => { tick(); if (locked) clearInterval(timerInterval); }, 1000);
+
+  bookBtn.addEventListener("click", () => {
+    if (locked) return;
+    applySection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* =====================================================
+     VIDEO — autoplay muted, overlay click = unmute + restart
+     ===================================================== */
+  const unmuteBtn = document.getElementById("unmute");
+  let player = null;
+  try {
+    player = new Vimeo.Player(document.getElementById("vsl"));
+    player.setMuted(true).catch(() => {});
+    player.play().catch(() => {});
+  } catch (e) { console.warn("Vimeo player API unavailable", e); }
+
+  unmuteBtn.addEventListener("click", async () => {
+    unmuteBtn.classList.add("hidden");
+    if (!player) return;
+    try {
+      await player.setCurrentTime(0);
+      await player.setMuted(false);
+      await player.setVolume(1);
+      await player.play();
+    } catch (e) { console.warn(e); }
+  });
+
+  /* =====================================================
+     APPLICATION FORM
+     ===================================================== */
+  const shell = document.getElementById("tfShell");
+
+  if (TYPEFORM_ID) {
+    // Real Typeform embed
+    shell.innerHTML = `<div data-tf-live data-tf-widget="${TYPEFORM_ID}" data-tf-inline-on-mobile data-tf-medium="snippet" data-tf-full-screen="false" style="width:100%;height:100%"></div>`;
+    const s = document.createElement("script");
+    s.src = "https://embed.typeform.com/next/embed.js";
+    document.body.appendChild(s);
+  } else {
+    buildForm();
+  }
+
+  function buildForm() {
+    const QUESTIONS = [
+      { id: "name", type: "text", q: "First, what's your first name?", placeholder: "Type your answer here...", required: true },
+      { id: "drinking", type: "choice", q: "How would you describe your drinking right now?", required: true,
+        options: ["A few drinks most days", "Mostly weekends, but heavy", "I've cut back but keep slipping", "Other"] },
+      { id: "tried", type: "choice", q: "Have you tried to stop or cut back before?", required: true,
+        options: ["Yes, several times", "Once or twice", "No, this is the first time"] },
+      { id: "why", type: "long", q: "Why is now the right time to make a change?", help: "Be as honest as you like — only Mike will read this.", placeholder: "Type your answer here...", required: true },
+      { id: "commit", type: "scale", q: "On a scale of 1–10, how committed are you to going alcohol-free?", required: true },
+      { id: "email", type: "email", q: "What's the best email to reach you on?", placeholder: "name@example.com", required: true },
+      { id: "phone", type: "tel", q: "And your phone number for the call?", placeholder: "+44 7700 900000", required: true },
+    ];
+
+    const answers = {};
+    let idx = 0;
+    let formVisible = false;
+
+    const arrowSvg = `<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8.5 2 7.4 3.1 11.5 7.2H2v1.6h9.5l-4.1 4.1L8.5 14l6-6z"/></svg>`;
+    const html = [`<div class="tf-progress"><i id="tfBar"></i></div>`];
+
+    QUESTIONS.forEach((q, i) => {
+      let body = "";
+      if (q.type === "choice") {
+        body = `<div class="tf-choices">${q.options.map((o, j) =>
+          `<button type="button" class="tf-choice" data-val="${o}"><kbd>${String.fromCharCode(65 + j)}</kbd>${o}</button>`).join("")}</div>`;
+      } else if (q.type === "scale") {
+        body = `<div class="tf-scale">${Array.from({ length: 10 }, (_, j) =>
+          `<button type="button" class="tf-choice" data-val="${j + 1}">${j + 1}</button>`).join("")}</div>`;
+      } else {
+        const t = q.type === "long" ? "text" : q.type;
+        body = `<input class="tf-input" type="${t}" placeholder="${q.placeholder || ""}" autocomplete="${q.type === "email" ? "email" : q.type === "tel" ? "tel" : q.id === "name" ? "given-name" : "off"}" />`;
+      }
+      const last = i === QUESTIONS.length - 1;
+      html.push(`
+        <div class="tf-step" data-i="${i}">
+          <div class="tf-q"><span class="tf-num">${i + 1}${arrowSvg}</span><span>${q.q}${q.required ? "*" : ""}</span></div>
+          ${q.help ? `<p class="tf-help">${q.help}</p>` : ""}
+          <div class="tf-body">
+            ${body}
+            <div class="tf-actions">
+              <button type="button" class="tf-ok">${last ? "Submit" : "OK"}</button>
+              <span class="tf-hint">press <b>Enter ↵</b></span>
+            </div>
+            <div class="tf-error"></div>
+          </div>
+        </div>`);
+    });
+
+    html.push(`
+      <div class="tf-step tf-done" data-i="${QUESTIONS.length}">
+        <h3>Thank you<span id="tfThanksName"></span>.</h3>
+        <p>Your application is in. Mike will review it and be in touch shortly to arrange your free 10-minute call.</p>
+      </div>
+      <div class="tf-nav">
+        <button type="button" id="tfUp" aria-label="Previous"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 4 2 10l1.1 1.1L8 6.2l4.9 4.9L14 10z"/></svg></button>
+        <button type="button" id="tfDown" aria-label="Next"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 12 2 6l1.1-1.1L8 9.8l4.9-4.9L14 6z"/></svg></button>
+      </div>`);
+    shell.innerHTML = html.join("");
+
+    const steps = [...shell.querySelectorAll(".tf-step")];
+    const bar = shell.querySelector("#tfBar");
+    const up = shell.querySelector("#tfUp");
+    const down = shell.querySelector("#tfDown");
+
+    function show(n) {
+      idx = n;
+      steps.forEach((s, i) => {
+        s.classList.toggle("active", i === n);
+        s.classList.toggle("past", i < n);
+      });
+      bar.style.width = `${(n / QUESTIONS.length) * 100}%`;
+      up.disabled = n === 0 || n === QUESTIONS.length;
+      down.disabled = n >= QUESTIONS.length;
+      const input = steps[n].querySelector(".tf-input");
+      // only steal focus once the form is on screen, so the page doesn't jump
+      if (input && formVisible) setTimeout(() => input.focus({ preventScroll: true }), 300);
+    }
+
+    function validate(i) {
+      const q = QUESTIONS[i];
+      const step = steps[i];
+      const err = step.querySelector(".tf-error");
+      let v = answers[q.id];
+      const input = step.querySelector(".tf-input");
+      if (input) { v = input.value.trim(); answers[q.id] = v; }
+      let msg = "";
+      if (q.required && !v) msg = "Please fill this in";
+      else if (q.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Hmm... that email doesn't look right";
+      else if (q.type === "tel" && v.replace(/\D/g, "").length < 7) msg = "Hmm... that number doesn't look right";
+      err.textContent = msg;
+      return !msg;
+    }
+
+    function next() {
+      if (idx >= QUESTIONS.length) return;
+      if (!validate(idx)) return;
+      if (idx === QUESTIONS.length - 1) return submit();
+      show(idx + 1);
+    }
+
+    function submit() {
+      // TODO: send `answers` to your backend / CRM here.
+      console.log("Application:", answers);
+      const n = answers.name ? `, ${answers.name.split(" ")[0]}` : "";
+      shell.querySelector("#tfThanksName").textContent = n;
+      show(QUESTIONS.length);
+    }
+
+    steps.forEach((step, i) => {
+      step.querySelector(".tf-ok")?.addEventListener("click", next);
+      step.querySelectorAll(".tf-choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          step.querySelectorAll(".tf-choice").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          answers[QUESTIONS[i].id] = btn.dataset.val;
+          step.querySelector(".tf-error").textContent = "";
+          setTimeout(next, 350);
+        });
+      });
+    });
+
+    up.addEventListener("click", () => idx > 0 && show(idx - 1));
+    down.addEventListener("click", next);
+
+    shell.addEventListener("keydown", e => {
+      if (locked) return;
+      if (e.key === "Enter") { e.preventDefault(); next(); return; }
+      if (e.target.matches("input")) return;
+      const choices = steps[idx]?.querySelectorAll(".tf-choice");
+      if (!choices?.length) return;
+      const k = e.key.toUpperCase();
+      const byLetter = k.length === 1 && k >= "A" && k <= "Z" ? choices[k.charCodeAt(0) - 65] : null;
+      const byNum = /^[0-9]$/.test(e.key) && QUESTIONS[idx].type === "scale" ? choices[(+e.key || 10) - 1] : null;
+      (byLetter || byNum)?.click();
+    });
+
+    new IntersectionObserver(([en]) => {
+      const was = formVisible;
+      formVisible = en.isIntersecting;
+      if (formVisible && !was) steps[idx].querySelector(".tf-input")?.focus({ preventScroll: true });
+    }, { threshold: 0.6 }).observe(shell);
+
+    shell.tabIndex = -1;
+    show(0);
+  }
+</script>
+</body>
+</html>
