@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<script src="https://player.vimeo.com/api/player.js"></script>
 <style>
   /* ============ CONFIG lives in the <script> at the bottom ============ */
   :root {
@@ -95,7 +94,7 @@
     background: #000;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
   }
-  .video-wrap iframe {
+  .video-wrap video {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     border: 0;
@@ -330,12 +329,14 @@
   </div>
 
   <div class="video-wrap">
-    <iframe
+    <video
       id="vsl"
-      src="https://player.vimeo.com/video/1251297366?h=34faea10e5&autoplay=1&muted=1&playsinline=1&title=0&byline=0&portrait=0&dnt=1"
-      allow="autoplay; fullscreen; picture-in-picture"
-      allowfullscreen
-      title="Message from Mike"></iframe>
+      autoplay
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      aria-label="Message from Mike"></video>
 
     <button class="unmute" id="unmute" type="button" aria-label="Your video is playing. Click to unmute.">
       <div class="unmute-card">
@@ -366,7 +367,11 @@
   // Paste your Typeform form ID here (the part after /to/ in the form URL,
   // e.g. https://form.typeform.com/to/AbC123xY  ->  "AbC123xY").
   // While empty, the built-in Typeform-style form below is shown instead.
-  const TYPEFORM_ID = "Rz1M1e2C";
+  // Video file. Relative path = file deployed next to index.html.
+  // If you upload it to Vercel Blob instead, paste the full Blob URL here.
+  const VIDEO_SRC = "AlchoholFree.mp4";
+
+  const TYPEFORM_ID ="Rz1M1e2C";
 
   // Deadline = end of the current day in this timezone.
   const DEADLINE_TZ = "Europe/London";
@@ -427,22 +432,20 @@
      VIDEO — autoplay muted, overlay click = unmute + restart
      ===================================================== */
   const unmuteBtn = document.getElementById("unmute");
-  let player = null;
-  try {
-    player = new Vimeo.Player(document.getElementById("vsl"));
-    player.setMuted(true).catch(() => {});
-    player.play().catch(() => {});
-  } catch (e) { console.warn("Vimeo player API unavailable", e); }
+  const video = document.getElementById("vsl");
+  video.muted = true;          // required for autoplay on iOS / Chrome
+  video.src = VIDEO_SRC;
+  video.play().catch(() => {}); // if autoplay is blocked, the overlay tap starts it
 
-  unmuteBtn.addEventListener("click", async () => {
+  unmuteBtn.addEventListener("click", () => {
+    // All of this runs synchronously inside the tap, which is what lets
+    // iOS Safari turn the sound on.
+    video.muted = false;
+    video.volume = 1;
+    video.currentTime = 0;
+    video.play().catch(e => console.warn(e));
+    video.controls = true;
     unmuteBtn.classList.add("hidden");
-    if (!player) return;
-    try {
-      await player.setCurrentTime(0);
-      await player.setMuted(false);
-      await player.setVolume(1);
-      await player.play();
-    } catch (e) { console.warn(e); }
   });
 
   /* =====================================================
